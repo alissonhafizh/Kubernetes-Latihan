@@ -1,0 +1,17 @@
+{
+  "name": "kubernetes-demo-app",
+  "version": "1.0.0",
+  "description": "Demo aplikasi untuk Kubernetes deployment",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "nodemon app.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "prom-client": "^14.2.0"
+  },
+  "keywords": ["kubernetes", "docker", "node"],
+  "author": "Demo User",
+  "license": "MIT"
+}

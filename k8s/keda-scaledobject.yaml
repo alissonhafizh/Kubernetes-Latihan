@@ -1,0 +1,19 @@
+apiVersion: keda.sh/v1alpha1
+kind: ScaledObject
+metadata:
+  name: demo-app-scaledobject
+  namespace: demo-app
+spec:
+  scaleTargetRef:
+    name: demo-app
+  minReplicaCount: 2
+  maxReplicaCount: 5
+  triggers:
+  - type: prometheus
+    metadata:
+      serverAddress: http://prometheus-stack-kube-prom-prometheus.monitoring.svc.cluster.local:9090
+      metricName: http_requests_per_second_per_pod
+      threshold: '50'
+      query: |
+        sum(rate(http_requests_total{namespace="demo-app"}[2m])) / 
+        count(up{namespace="demo-app"})
